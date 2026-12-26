@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardbarracks"
+version = "0.1"
+description = "Tools to generate statuscards for wargaming miniatures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Jens Persson", email = "jens@persson.cx" }]
+dependencies = ["Pillow>=13.0.0", "reportlab>=3.6.13", "Click>=7.0"]
+
+[project.scripts]
+cardbarracks = "cardbarracks.commandline:script"
+
+[tool.setuptools.packages.find]
+include = ["cardbarracks*"]
