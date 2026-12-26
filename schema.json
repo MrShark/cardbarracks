@@ -1,0 +1,207 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "http://persson.cx/barrack.json",
+    "type": "object",
+    "title": "A barrack file",
+    "required": [
+      "grunts"
+    ],
+    "properties": {
+      "grunts": {
+        "$id": "#/properties/grunts",
+        "type": "array",
+        "title": "A list of Grunts",
+        "items": {
+          "$id": "#/properties/grunts/items",
+          "type": "object",
+          "required": [
+            "name",
+            "image",
+            "force",
+            "desc",
+            "type",
+            "weapons",
+            "notes"
+          ],
+          "properties": {
+            "name": {
+              "$id": "#/properties/grunts/items/properties/name",
+              "type": "string",
+              "title": "The Name of the Grunt",
+              "pattern": "^(.*)$"
+            },
+            "image": {
+              "$id": "#/properties/grunts/items/properties/image",
+              "type": "string",
+              "title": "Image file",
+              "description": "Filename relative to the json-file",
+              "default": "",
+              "pattern": "^(.*)$"
+            },
+            "force": {
+              "$id": "#/properties/grunts/items/properties/force",
+              "type": "string",
+              "title": "The Grunts Force",
+              "examples": [
+                "Human",
+                "47 Space Force",
+                "Alien",
+                "The Gray Ones"
+              ],
+              "pattern": "^(.*)$"
+            },
+            "role": {
+              "$id": "#/properties/grunts/items/properties/desc",
+              "type": "string",
+              "title": "Grunts role in the force",
+              "default": "",
+              "examples": [
+                "Officer",
+                "Heavy Tank",
+                "Civilian"
+              ],
+              "pattern": "^(.*)$"
+            },
+            "UseMe": {
+              "$id": "#/properties/grunts/items/properties/UseMe",
+              "type": "object",
+              "title": "Statistics for the Useme game",
+              "default": null,
+              "required": [
+                "elan",
+                "points",
+                "movement",
+                "type"
+              ],
+              "properties": {
+                "elan": {
+                  "$id": "#/properties/grunts/items/properties/UseMe/properties/elan",
+                  "type": "integer",
+                  "title": "Elan Value",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "points": {
+                  "$id": "#/properties/grunts/items/properties/UseMe/properties/points",
+                  "type": "integer",
+                  "title": "Point cost",
+                  "minimum": 1
+                },
+                "movement": {
+                  "$id": "#/properties/grunts/items/properties/UseMe/properties/movement",
+                  "type": "integer",
+                  "title": "Movement Range",
+                  "minimum": 1
+                },
+                "type": {
+                    "$id": "#/properties/grunts/items/properties/type",
+                    "type": "string",
+                    "title": "Type of force",
+                    "enum": [
+                      "Infantry",
+                      "Light Vehicle",
+                      "Heavy Vehicle",
+                      "Super-Heavy Vehicle"
+                    ]
+                  }
+              }
+            },
+            "Gruntz": {
+              "$id": "#/properties/grunts/items/properties/Gruntz",
+              "type": "object",
+              "title": "The Gruntz Schema",
+              "default": null,
+              "required": [
+                "points",
+                "things"
+              ],
+              "properties": {
+                "points": {
+                  "$id": "#/properties/grunts/items/properties/Gruntz/properties/points",
+                  "type": "integer",
+                  "title": "Points required",
+                  "default": 0,
+                  "minimum": 1
+                },
+                "things": {
+                  "$id": "#/properties/grunts/items/properties/Gruntz/properties/things",
+                  "type": "integer",
+                  "title": "The Things Schema",
+                  "default": 0,
+                  "minimum": 1
+                }
+              }
+            },
+            "weapons": {
+              "$id": "#/properties/grunts/items/properties/weapons",
+              "type": "array",
+              "title": "The Weapons Schema",
+              "items": {
+                "$id": "#/properties/grunts/items/properties/weapons/items",
+                "type": "object",
+                "title": "The Items Schema",
+                "required": [
+                  "Type",
+                  "UseMe",
+                  "Gruntz"
+                ],
+                "properties": {
+                  "Type": {
+                    "$id": "#/properties/grunts/items/properties/weapons/items/properties/Type",
+                    "type": "string",
+                    "title": "The Weapon Type"
+                  },
+                  "UseMe": {
+                    "$id": "#/properties/grunts/items/properties/weapons/items/properties/UseMe",
+                    "type": "object",
+                    "title": "Weapon properties from UseMe",
+                    "required": [
+                      "Range"
+                    ],
+                    "properties": {
+                      "Range": {
+                        "$id": "#/properties/grunts/items/properties/weapons/items/properties/UseMe/properties/Range",
+                        "type": "integer",
+                        "title": "The Range"
+                      }
+                    }
+                  },
+                  "Gruntz": {
+                    "$id": "#/properties/grunts/items/properties/weapons/items/properties/Gruntz",
+                    "type": "object",
+                    "title": "Weapon properties from Gruntz",
+                    "required": [
+                      "Range",
+                      "Damage"
+                    ],
+                    "properties": {
+                      "Range": {
+                        "$id": "#/properties/grunts/items/properties/weapons/items/properties/Gruntz/properties/Range",
+                        "type": "integer",
+                        "title": "The Range"
+                      },
+                      "Damage": {
+                        "$id": "#/properties/grunts/items/properties/weapons/items/properties/Gruntz/properties/Damage",
+                        "type": "integer",
+                        "title": "The Damage"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "notes": {
+              "$id": "#/properties/grunts/items/properties/notes",
+              "type": "string",
+              "title": "The Notes Schema",
+              "default": "",
+              "examples": [
+                "Hero, HOF47-A"
+              ],
+              "pattern": "^(.*)$"
+            }
+          }
+        }
+      }
+    }
+  }

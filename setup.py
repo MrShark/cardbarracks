@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'cardbarracks=cardbarracks.commandline:script',
+            'cardcsv2json=cardbarracks.commandline:csv2json',
         ],
     },
 )
